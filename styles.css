@@ -1,0 +1,323 @@
+* {
+  box-sizing: border-box;
+}
+
+body,
+.main-content,
+.sidebar {
+  background: #0d1117 !important; /* Unifica el fondo */
+}
+
+body {
+  background: #0d1117;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+.profile{
+    text-align: center;
+    color: #c9d1d9;
+    margin-top: 20px;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.title {
+  color: #c9d1d9;
+  text-align: center;
+  margin-top: 40px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  width: 100%;
+}
+
+.repo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* Alinea los repositorios a la derecha */
+  gap: 18px;
+  margin-top: 40px;
+  max-height: 420px; /* altura aproximada para 6 repositorios */
+  overflow-y: auto;
+  padding-right: 8px; /* espacio para la barra de scroll */
+  scrollbar-width: thin;
+  scrollbar-color: #58a6ff #161b22;
+}
+
+/* Scrollbar para navegadores Webkit (Chrome, Edge, Safari) */
+.repo-container::-webkit-scrollbar {
+  width: 8px;
+  background: #161b22;
+  border-radius: 6px;
+}
+
+.repo-container::-webkit-scrollbar-thumb {
+  background: #58a6ff;
+  border-radius: 6px;
+  border: 2px solid #161b22;
+}
+
+.repo-container::-webkit-scrollbar-thumb:hover {
+  background: #58a6ff;
+}
+
+.repo-box {
+  border: 1px solid #30363d;
+  border-radius: 24px; /* Más circular */
+  padding: 18px 28px;
+  background: #161b22;
+  min-width: 340px;
+  max-width: 600px;
+  width: 100%;
+  text-align: center; /* Centra el texto dentro del div */
+  justify-content: center; /* Centra el contenido si usas flex */
+  box-shadow: 0 1px 4px rgba(27,31,35,0.12);
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.3s;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.6s forwards;
+}
+
+.repo-box:hover {
+  box-shadow: 0 8px 24px rgba(27,31,35,0.22);
+  border-color: #58a6ff;
+  transform: scale(1.03);
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.repo-box a {
+  color: #58a6ff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+  text-align: center; /* Centra el texto del enlace */
+  width: 100%;
+}
+
+.repo-box a:hover {
+  color: #58a6ff;
+  text-decoration: underline;
+}
+
+.error-aviso {
+  color: #fff;
+  background: #cf222e;
+  padding: 14px 24px;
+  border-radius: 6px;
+  margin: 24px auto;
+  text-align: center;
+  max-width: 420px;
+  font-size: 17px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.profile-container {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 24px 32px;
+  max-width: 600px;
+  margin: 32px auto 0 auto;
+  box-shadow: 0 2px 8px rgba(27,31,35,0.12);
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 2px solid #58a6ff;
+  box-shadow: 0 2px 8px rgba(27,31,35,0.18);
+}
+
+.profile-info h2 {
+  color: #c9d1d9;
+  margin: 0 0 8px 0;
+  font-size: 1.5rem;
+}
+
+.profile-info p {
+  color: #8b949e;
+  margin: 4px 0;
+  font-size: 1rem;
+}
+
+.profile-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #58a6ff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.profile-link:hover {
+  color: #58a6ff;
+  text-decoration: underline;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 100vh;
+  background: #161b22;
+  border-right: 1px solid #30363d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 32px;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+.main-content {
+  margin-left: 320px; /* Igual al ancho de la sidebar */
+  min-height: 100vh;  /* Asegura que tenga la misma altura */
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  background: #0d1117; /* Igual al fondo del body */
+}
+
+.contact-options {
+  margin-top: 32px;
+  width: 100%;
+  text-align: center;
+}
+
+.contact-options h3 {
+  color: #c9d1d9;
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.contact-link {
+  display: block;
+  color: #58a6ff;
+  margin: 8px 0;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+
+.contact-link:hover {
+  color: #58a6ff;
+  text-decoration: underline;
+}
+
+/* Ajusta el perfil para el sidebar */
+.profile-container {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* Centra verticalmente */
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  max-width: 260px;
+  text-align: center; /* Centra el texto */
+}
+
+.profile-avatar {
+  margin-bottom: 16px;
+}
+
+.profile-info h2,
+.profile-info p,
+.profile-link {
+  text-align: center;
+}
+
+.repo-search {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 16px;
+  margin: 24px 0 0 0;
+  border-radius: 16px;
+  border: 1px solid #30363d;
+  background: #161b22;
+  color: #c9d1d9;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.repo-search:focus {
+  border-color: #58a6ff;
+}
+
+.cv-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(13, 17, 23, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.cv-modal-content {
+  background: #161b22;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.5);
+  position: relative;
+  max-width: 1800px;    /* Permite hacerlo más grande */
+  width: 90vw;
+  max-height: 95vh;     /* Permite más altura */
+  min-width: 600px;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  resize: both;
+  overflow: auto;
+}
+
+.cv-modal-content iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  border: none;
+  border-radius: 12px;
+  background: #fff;
+  flex: 1 1 auto; /* El iframe crece con el contenedor */
+}
+
+.cv-close {
+  position: absolute;
+  top: 12px;
+  right: 24px;
+  font-size: 2rem;
+  color: #c9d1d9;
+  cursor: pointer;
+  font-weight: bold;
+  transition: color 0.2s;
+  z-index: 10;
+}
+
+.cv-close:hover {
+  color: #E53E3E;
+}
